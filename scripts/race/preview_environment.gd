@@ -69,6 +69,18 @@ func setup(settings: Dictionary, preview_route: ROUTE) -> void:
 		active_layout = $GameplayLayout/Sprint if sprint else $GameplayLayout/Circuit
 	else:
 		active_layout = $GameplayLayout/Default
+
+	if not Engine.is_editor_hint():
+		for layout in $GameplayLayout.get_children():
+			var boundaries = layout.get_node_or_null("TrackBoundaries")
+
+			if boundaries:
+				boundaries.collision_layer = 2 if layout == active_layout else 0
+				boundaries.collision_mask = 1 if layout == active_layout else 0
+
+			for shape in layout.find_children("*", "CollisionShape2D", true, false):
+				shape.set_deferred("disabled", layout != active_layout)
+
 	finish_line.visible = not route.closed
 	var gradient := Gradient.new()
 	gradient.colors = PackedColorArray([Color.WHITE, Color("#ffffff35"), Color("#ffffff00")])

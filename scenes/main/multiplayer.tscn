@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" path="res://scenes/main/multiplayer_entry.tscn" id="entry"]
 [ext_resource type="PackedScene" path="res://scenes/main/multiplayer_lobby.tscn" id="lobby"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="garage"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/popup_dialog.tscn" id="popup"]
 

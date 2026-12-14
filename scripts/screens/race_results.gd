@@ -62,11 +62,11 @@ func _ready() -> void:
 	$Backdrop.texture = load(track.art)
 	heading.text = _headline(won, not winner.is_empty())
 	heading.add_theme_font_size_override("font_size", 73 if GameSettings.saved.language == "ar" else 88)
-	heading.add_theme_color_override("font_color", UI.DESIGN.PRIMARY if won else
-		(Color("#ff8ba7") if room_mode and not winner.is_empty() else UI.DESIGN.TEXT))
+	heading.add_theme_color_override("font_color", Color("#00FF88") if won else
+		(Color("#FF4444") if not winner.is_empty() else UI.DESIGN.TEXT))
 	$TrackAndMode.text = "%s   /   %s" % [track.name, tr(RACE.MODES[result.mode_id].to_upper())]
 	_present_difficulty(RACE.DIFFICULTY.by_id(str(result.get("difficulty_id", ""))))
-	var has_winner := room_mode and not winner.is_empty()
+	var has_winner := not winner.is_empty()
 	_present_vehicle(winner if not winner.is_empty() else local, has_winner)
 	$Leaderboard.visible = room_mode
 	$SoloTelemetry.visible = not room_mode
@@ -120,7 +120,7 @@ func _present_difficulty(level: Dictionary) -> void:
 	$TrackAndMode.text = "%s   /   %s" % [track.name, tr(level.title)]
 	$DifficultyPolicy.text = "%s   ·   %s" % [tr(level.lap_label), tr(level.limit_label)]
 	$Actions/Solo/ChangeRaceSettings.text = "CHANGE DIFFICULTY"
-	$SoloTelemetry/Title.text = "VISUAL PREVIEW  /  SIMULATED TELEMETRY"
+	$SoloTelemetry/Title.text = "RACE STATISTICS"
 
 func _present_vehicle(racer: Dictionary, winner: bool) -> void:
 	$VehicleShowcase.visible = not racer.is_empty()
@@ -168,28 +168,49 @@ func _headline(won: bool, has_winner: bool) -> String:
 		"cancelled": return "RACE CANCELED"
 		"incomplete": return "RACE INCOMPLETE"
 		"draw": return "DRAW"
-	if room_mode:
-		return ("VICTORY" if won else "DEFEAT") if has_winner else "RESULT UNAVAILABLE"
-	return "TIME TRIAL COMPLETE" if result.mode_id == "time_trial" else "RACE COMPLETE"
+
+	if has_winner:
+		return "YOU WIN" if won else "YOU LOSE"
+
+	return "RACE COMPLETE"
 
 func _statistics(local: Dictionary) -> Array:
 	var items := []
 	var finished: Variant = local.get("finish_time_seconds")
+
 	if finished != null:
 		items.append(["ELAPSED TIME" if result.mode_id == "time_trial" else "FINAL TIME", UI.timecode(finished)])
 	elif result.has("elapsed"):
 		items.append(["ELAPSED TIME", UI.timecode(result.elapsed)])
+
 	if result.mode_id == "circuit" and result.get("completed_laps") != null and result.get("total_laps") != null:
 		items.append(["LAPS COMPLETED", "%d / %d" % [result.completed_laps, result.total_laps]])
+
 	if result.mode_id == "sprint" and result.get("progress") != null:
 		items.append(["FINAL PROGRESS", "%d%%" % roundi(result.progress * 100)])
+
 	if result.mode_id == "time_trial" and result.get("remaining") != null and result.remaining >= 0:
 		items.append(["TIME REMAINING", UI.timecode(result.remaining)])
+
 	if local.get("best_lap_seconds") != null:
-		items.append(["BEST LAP", UI.timecode(local.best_lap_seconds)])
+		var lap_number = local.get("best_lap_number")
+		var caption := "BEST LAP"
+
+		if lap_number != null:
+			caption = "BEST LAP · LAP %d" % int(lap_number)
+
+		items.append([caption, UI.timecode(local.best_lap_seconds)])
+
 	if result.get("peak_speed") != null:
 		items.append(["TOP SPEED · YOU", tr("%d KM/H") % roundi(result.peak_speed)])
-	items.append(["RUN STATUS", tr(str(result.get("status", "incomplete")).replace("_", " ").to_upper())])
+
+	var run_status: String = str(result.get("status", "incomplete"))
+
+	if run_status == "finished":
+		run_status = str(local.get("finish_status", "dnf"))
+
+	items.append(["RUN STATUS", tr(run_status.replace("_", " ").to_upper())])
+
 	return items
 
 func _player(id: String) -> Dictionary:

@@ -3,7 +3,7 @@ class_name RFPopupDialog
 
 signal confirmed
 signal cancelled
-const FONT := preload("res://assets/fonts/Rajdhani-SemiBold.ttf")
+const FONT := preload("res://assets/fonts/Orbitron-SemiBold.ttf")
 var arabic := false
 var _motion: Tween
 @onready var confirm_button: Button = $Content/Actions/Confirm

@@ -6,8 +6,8 @@
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/player_profile_card.tscn" id="profile"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/car_stats_card.tscn" id="stats"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 [ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Regular.ttf" id="regular"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/neon_garage.png" id="back"]
 [ext_resource type="Texture2D" path="res://assets/cars/final/vortex_gt.png" id="vortex_gt"]
@@ -833,7 +833,7 @@ theme_override_styles/normal = SubResource("Cyan")
 theme_override_styles/hover = SubResource("Cyan")
 theme_override_styles/pressed = SubResource("Cyan")
 theme_override_styles/focus = SubResource("focus")
-text = "●   ELECTRIC CYAN"
+text = "ELECTRIC CYAN"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_cyan")
@@ -855,7 +855,7 @@ theme_override_styles/normal = SubResource("paint")
 theme_override_styles/hover = SubResource("Yellow")
 theme_override_styles/pressed = SubResource("Yellow")
 theme_override_styles/focus = SubResource("focus")
-text = "●   NEON YELLOW"
+text = "NEON YELLOW"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_yellow")
@@ -877,7 +877,7 @@ theme_override_styles/normal = SubResource("paint")
 theme_override_styles/hover = SubResource("Red")
 theme_override_styles/pressed = SubResource("Red")
 theme_override_styles/focus = SubResource("focus")
-text = "●   CRIMSON RED"
+text = "CRIMSON RED"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_red")
@@ -899,7 +899,7 @@ theme_override_styles/normal = SubResource("paint")
 theme_override_styles/hover = SubResource("Purple")
 theme_override_styles/pressed = SubResource("Purple")
 theme_override_styles/focus = SubResource("focus")
-text = "●   MIDNIGHT PURPLE"
+text = "MIDNIGHT PURPLE"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_purple")
@@ -921,7 +921,7 @@ theme_override_styles/normal = SubResource("paint")
 theme_override_styles/hover = SubResource("White")
 theme_override_styles/pressed = SubResource("White")
 theme_override_styles/focus = SubResource("focus")
-text = "●   ARCTIC WHITE"
+text = "ARCTIC WHITE"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_white")
@@ -943,7 +943,7 @@ theme_override_styles/normal = SubResource("paint")
 theme_override_styles/hover = SubResource("Black")
 theme_override_styles/pressed = SubResource("Black")
 theme_override_styles/focus = SubResource("focus")
-text = "●   MATTE BLACK"
+text = "MATTE BLACK"
 alignment = 0
 script = ExtResource("paint_swatch")
 paint = ExtResource("paint_black")

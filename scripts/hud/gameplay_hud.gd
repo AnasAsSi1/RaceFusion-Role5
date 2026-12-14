@@ -109,7 +109,7 @@ func apply_state(state: MODEL) -> void:
 		counter.dismiss()
 	race_position.visible = state.total_racers > 1
 	var mode_name: String = RACE.MODES[mode]
-	var value := "%s / %d" % [UI.ordinal(state.position), state.total_racers]
+	var value := UI.ordinal(state.position)
 	if race_position.visible:
 		race_position.present("POSITION", value, true)
 	else:

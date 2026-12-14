@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scripts/hud/speedometer.gd" id="root"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
 
 [node name="Speedometer" type="Control"]
 layout_mode = 0
@@ -39,7 +39,7 @@ offset_bottom = 138
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "KM/H"
 horizontal_alignment = 1
 vertical_alignment = 1

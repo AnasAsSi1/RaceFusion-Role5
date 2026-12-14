@@ -62,6 +62,8 @@ func setup(initial: Dictionary, entry_context: String, locked: bool) -> void:
 	context = entry_context
 	read_only = locked
 	saved = initial.duplicate() if RACE.is_valid(initial, context) else RACE.defaults(context)
+	if context == RACE.MULTIPLAYER:
+		saved = RACE.build(saved.track_id, "circuit", 1 if saved.track_id == "neon_district" else 3, 0, context)
 	draft = saved.duplicate()
 	tier_laps = int(draft.laps) if draft.laps != null else 3
 	tier_limit = int(draft.time_limit_seconds) if draft.time_limit_seconds != null else 0
@@ -141,15 +143,24 @@ func _refresh(change_photo: bool, animated: bool = true) -> void:
 		pick.tooltip_text = "Single player only." if online and mode == "time_trial" else (
 			"This track does not support this mode." if not available else "")
 		_mark(pick, mode == draft.mode_id)
-	lap_row.visible = draft.mode_id == "circuit"
-	duration_row.visible = draft.mode_id == "time_trial"
-	option_title.text = "NUMBER OF LAPS" if lap_row.visible else ("TIME LIMIT" if duration_row.visible else "FORMAT  /  POINT TO POINT")
-	for laps in lap_buttons:
-		lap_buttons[laps].disabled = read_only
-		_mark(lap_buttons[laps], laps == draft.laps)
-	for limit in duration_buttons:
-		duration_buttons[limit].disabled = read_only
-		_mark(duration_buttons[limit], limit == draft.time_limit_seconds)
+	$Content/RaceOptions/Modes.visible = not online
+	lap_row.visible = not online and draft.mode_id == "circuit"
+	duration_row.visible = not online and draft.mode_id == "time_trial"
+	if online:
+		$Content/RaceOptions/Title.text = "RACE RULES"
+		option_title.hide()
+
+		var time_text: String = "NO TIME LIMIT" if draft.track_id == "neon_district" else "60 SECONDS"
+
+		mode_hint.text = "DIFFICULTY: %s\nRACE MODE: CIRCUIT RACE\nLAPS: %d\nTIME LIMIT: %s" % [
+			str(track.difficulty).to_upper(),
+			draft.laps,
+			time_text
+		]
+	else:
+		$Content/RaceOptions/Title.text = "RACE MODE"
+		option_title.show()
+		option_title.text = "NUMBER OF LAPS" if lap_row.visible else ("TIME LIMIT" if duration_row.visible else "FORMAT / POINT TO POINT")
 	confirm.text = "RETURN TO LOBBY" if read_only else "CONFIRM SETTINGS"
 	confirm.disabled = not read_only and not RACE.is_valid(draft, context)
 	summary_label.text = RACE.summary(draft)

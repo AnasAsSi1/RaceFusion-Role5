@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/components/player_card.gd" id="root"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/player_status_indicator.tscn" id="status"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 
 [sub_resource type="StyleBoxFlat" id="driver"]
 bg_color = Color(0.078431, 0.098039, 0.137255, 1.000000)
@@ -68,7 +68,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.956863, 0.964706, 0.980392, 1.000000)
 theme_override_fonts/font = ExtResource("medium")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "NIGHTDRIVER"
 
 [node name="Level" type="Label" parent="Row/Details"]

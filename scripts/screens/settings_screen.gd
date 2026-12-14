@@ -20,6 +20,7 @@ const HELP := {
 const ACTION_NAMES := ["ACCELERATE","BRAKE / REVERSE","STEER LEFT","STEER RIGHT","NITRO","DRIFT / HANDBRAKE","PAUSE"]
 
 var draft: Dictionary
+var draft_player_name := ""
 var category := "AUDIO"
 var listening := ""
 var display_snapshot: Dictionary = {}
@@ -32,6 +33,7 @@ var fields: Dictionary = {}
 var option_titles: Dictionary = {}
 var original_fonts: Dictionary = {}
 
+@onready var name_input: LineEdit = $Content/Preferences/Language/PlayerName/Field/LineEdit
 @onready var root: Control = $Content
 @onready var content: Control = $Content/Preferences
 @onready var modal: ColorRect = $Confirmation
@@ -43,6 +45,9 @@ var original_fonts: Dictionary = {}
 
 func _ready() -> void:
 	draft = GameSettings.saved.duplicate(true)
+	draft_player_name = UIState.PLAYER_NAME
+	name_input.max_length = 20
+	name_input.text_changed.connect(_on_player_name_changed)
 	$Content/Chrome/Back.pressed.connect(_back)
 	$Content/Preferences/Audio/TestMusic.pressed.connect(_sample.bind("Music"))
 	$Content/Preferences/Audio/TestSfx.pressed.connect(_sample.bind("SFX"))
@@ -96,6 +101,8 @@ func _select(name: String) -> void:
 		_select_rebuild()
 
 func _refresh() -> void:
+	name_input.text = draft_player_name
+	$Content/Preferences/Language/PlayerName/Caption.text = "اسم اللاعب" if GameSettings.saved.language == "ar" else "PLAYER NAME"
 	rtl = GameSettings.saved.language == "ar"
 	var title: Label = $Content/Chrome/Title
 	title.add_theme_font_size_override("font_size", 55 if rtl else 69)
@@ -104,7 +111,7 @@ func _refresh() -> void:
 	$Content/Chrome/Back.text = _t("BACK") if rtl else "‹  BACK"
 	$Content/Categories/TipTitle.text = _t(HELP[category][0])
 	$Content/Categories/Tip.text = _t(HELP[category][1])
-	$Content/Preferences/CategoryTitle.text = _t(category)
+	$Content/Preferences/CategoryTitle.text = ("عام" if rtl else "GENERAL") if category == "LANGUAGE" else _t(category)
 	$Content/Preferences/CategoryNote.text = _t(category + "_NOTE") if rtl else NOTES[category]
 	for control: Control in original_fonts:
 		control.add_theme_font_override("font", GameSettings.arabic_font if rtl else original_fonts[control])
@@ -114,6 +121,8 @@ func _refresh() -> void:
 	for name: String in CATEGORIES:
 		var node_name := name.capitalize()
 		var tab: Button = $Content/Categories.get_node(node_name)
+		if name == "LANGUAGE":
+			tab.text = "عام" if rtl else "GENERAL"
 		var active := name == category
 		_style_tab(tab, active)
 		var page: Control = content.get_node(node_name)
@@ -179,10 +188,14 @@ func _change(key: String, value: Variant) -> void:
 	GameSettings.preview_audio(draft)
 	_dirty()
 
+func _on_player_name_changed(value: String) -> void:
+	draft_player_name = value
+	_dirty()
+
 func _dirty() -> void:
 	if not is_instance_valid(status):
 		return
-	var dirty: bool = draft != GameSettings.saved
+	var dirty: bool = draft != GameSettings.saved or draft_player_name.strip_edges() != UIState.PLAYER_NAME
 	status.text = _t("UNSAVED CHANGES" if dirty else "ALL CHANGES SAVED")
 	apply_button.disabled = not dirty
 	cancel_button.disabled = not dirty
@@ -228,6 +241,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_back()
 
 func _discard() -> void:
+	draft_player_name = UIState.PLAYER_NAME
 	draft = GameSettings.saved.duplicate(true)
 	GameSettings.preview_audio(draft)
 	_select_rebuild()
@@ -239,17 +253,21 @@ func _select_rebuild() -> void:
 func _reset_prompt() -> void:
 	modal.ask("RESET TO DEFAULTS?", "Defaults will be staged. Apply to save them.", "RESET", func():
 		draft = GameSettings.DEFAULTS.duplicate(true)
+		draft_player_name = UIState.DEFAULT_PLAYER_NAME
 		GameSettings.preview_audio(draft)
 		_select_rebuild(), root)
 
 func _back() -> void:
-	if draft == GameSettings.saved:
+	if draft == GameSettings.saved and draft_player_name.strip_edges() == UIState.PLAYER_NAME:
 		back_requested.emit()
 	else:
 		modal.ask("DISCARD UNSAVED CHANGES?", "Your last applied settings will be restored.", "DISCARD", back_requested.emit, root)
 
 func apply() -> void:
 	if modal.visible or not listening.is_empty():
+		return
+	if draft_player_name.strip_edges().is_empty():
+		status.text = "PLAYER NAME CANNOT BE EMPTY"
 		return
 	if draft.fullscreen != GameSettings.saved.fullscreen or draft.resolution != GameSettings.saved.resolution:
 		display_snapshot = GameSettings.window_snapshot()
@@ -286,6 +304,12 @@ func _save() -> void:
 		display_snapshot.clear()
 		display_epoch += 1
 		draft = GameSettings.saved.duplicate(true)
+		if draft_player_name.strip_edges() != UIState.PLAYER_NAME:
+			if UIState.set_player_name(draft_player_name) != OK:
+				_select_rebuild()
+				status.text = "PLAYER NAME SAVE FAILED"
+				return
+		draft_player_name = UIState.PLAYER_NAME
 		_select_rebuild()
 	else:
 		_revert_display()

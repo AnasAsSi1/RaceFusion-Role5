@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hud/pause_menu.gd" id="pause_controller"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 [ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/race_modal.tscn" id="modal"]

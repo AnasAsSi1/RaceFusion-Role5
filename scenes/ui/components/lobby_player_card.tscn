@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://scripts/components/lobby_player_card.gd" id="root"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/player_status_indicator.tscn" id="status"]
 [ext_resource type="Script" path="res://scripts/components/racing_avatar.gd" id="avatar"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
 
 [sub_resource type="StyleBoxFlat" id="card"]

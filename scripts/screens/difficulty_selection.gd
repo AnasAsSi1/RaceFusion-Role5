@@ -15,39 +15,98 @@ const TRACKS := preload("res://scripts/data/track_catalog.gd")
 
 var selected := 0
 
+
 func _ready() -> void:
+	_resize_fonts(self)
 	select_difficulty(editor_difficulty if Engine.is_editor_hint() else selected)
+
 	if not Engine.is_editor_hint():
 		$Cards.get_child(selected).grab_focus.call_deferred()
+
 		if GameSettings.live.motion:
 			modulate.a = 0.0
 			create_tween().tween_property(self, "modulate:a", 1.0, 0.32)
 
+
 func select_difficulty(index: int) -> void:
 	selected = clampi(index, 0, LEVELS.LEVELS.size() - 1)
+
 	if not is_node_ready():
 		return
+
 	var level: Dictionary = LEVELS.LEVELS[selected]
 	var track := TRACKS.by_id(level.track_id)
+
 	for child in $Cards.get_children():
 		var active := child.get_index() == selected
+		var card_level: Dictionary = LEVELS.LEVELS[child.get_index()]
+
 		child.get_node("Selected").visible = active
 		child.get_node("SelectLabel").text = "SELECTED LEVEL" if active else "SELECT LEVEL"
+
+		child.get_node("LapCount").text = card_level.lap_label
+		child.get_node("TimeLimit").text = card_level.limit_label
+
 	$Review/TrackName.text = track.name
 	$Review/Level.text = level.title
-	$Review/LapCount.text = level.lap_label
-	$Review/TimeLimit.text = level.limit_label
+	$Review/Title.text = "PERSONAL RECORDS"
+
+	# Load saved race records
+	var record: Dictionary = {}
+
+	if not Engine.is_editor_hint():
+		record = RaceSave.get_record(level.track_id)
+
+	if record.is_empty():
+		$Review/LapCount.text = "BEST TIME: --"
+		$Review/TimeLimit.text = "BEST LAP: --"
+		$Review/DemoNotice.text = "TOP SPEED: --     |     WINS: 0     |     LOSSES: 0"
+
+	else:
+		$Review/LapCount.text = "BEST TIME: " + format_time(record.get("best_time", INF))
+
+		$Review/TimeLimit.text = "BEST LAP: " + format_time(record.get("best_lap", INF))
+
+		$Review/DemoNotice.text = "TOP SPEED: %d KM/H     |     WINS: %d     |     LOSSES: %d" % [
+			roundi(record.get("top_speed", 0.0)),
+			record.get("wins", 0),
+			record.get("losses", 0)
+		]
+
+	# Update track preview
 	$Review/RoutePreview.show_authored_track(level.track_id)
+
 	if not Engine.is_editor_hint():
 		GameAudio.cue("navigation")
+
 
 func _start() -> void:
 	level_confirmed.emit(LEVELS.LEVELS[selected].duplicate())
 
+
 func _back() -> void:
 	back_requested.emit()
+
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not Engine.is_editor_hint() and event.is_action_pressed("ui_cancel"):
 		_back()
 		get_viewport().set_input_as_handled()
+
+
+func format_time(seconds: float) -> String:
+	if is_inf(seconds):
+		return "--"
+
+	var minutes := int(seconds / 60.0)
+	var remaining := fmod(seconds, 60.0)
+
+	return "%02d:%05.2f" % [minutes, remaining]
+
+func _resize_fonts(node: Node) -> void:
+	if node is Label or node is Button:
+		var original_size = node.get_theme_font_size("font_size")
+		node.add_theme_font_size_override("font_size", roundi(original_size * 0.8))
+
+	for child in node.get_children():
+		_resize_fonts(child)

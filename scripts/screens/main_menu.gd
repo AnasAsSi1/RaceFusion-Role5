@@ -95,10 +95,12 @@ func refresh_from_saved_selection() -> void:
 	var paint: Dictionary = CATALOG.paint_by_id(str(UIState.selected_color_id))
 	_car.texture = load(vehicle.art)
 	_car_name_label.text = vehicle.name
+	_car_name_label.add_theme_font_override("font", preload("res://assets/fonts/Orbitron-Bold.ttf"))
 	_car_class_label.text = vehicle.class
 	_paint_material.set_shader_parameter("source_hue", float(vehicle.source_hue))
 	_paint_material.set_shader_parameter("hue_tolerance", 0.28 if vehicle.id == "phantom_rx" else 0.21)
 	_paint_material.set_shader_parameter("target_hue", float(paint.hue))
+	
 	_paint_material.set_shader_parameter("target_saturation", float(paint.saturation))
 	_paint_material.set_shader_parameter("target_value", float(paint.value))
 	_stats_card.set_stats(vehicle.stats)
@@ -124,6 +126,9 @@ func _localize_headline() -> void:
 	_headline.text = tr("OWN THE\nNIGHT.") if arabic else _headline_default_text
 	_headline.add_theme_font_size_override("font_size", 57 if arabic else 66)
 	_headline_second_line.visible = not arabic
+	if not arabic:
+		_headline.add_theme_font_override("font", preload("res://assets/fonts/Orbitron-Bold.ttf"))
+		_headline_second_line.add_theme_font_override("font", preload("res://assets/fonts/Orbitron-Bold.ttf"))
 
 func _sync_glow() -> void:
 	if _glow_pulse:

@@ -53,4 +53,3 @@ static func chrome(root: Control, title: String, sub: String, back: Callable, rt
 	if GameSettings.saved.motion:
 		root.modulate.a = 0.0
 		root.create_tween().tween_property(root, "modulate:a", 1.0, 0.32)
-

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hud/race_readout.gd" id="root"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
 
 [sub_resource type="StyleBoxFlat" id="readout"]
 bg_color = Color(0.039216, 0.062745, 0.129412, 0.909804)

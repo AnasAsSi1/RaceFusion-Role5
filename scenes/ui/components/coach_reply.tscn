@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/components/coach_message.gd" id="root"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
 
 [sub_resource type="StyleBoxFlat" id="message"]
 bg_color = Color(0.054902, 0.141176, 0.196078, 1.000000)
@@ -37,7 +37,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.000000, 0.898039, 1.000000, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "FUSION AI · DEMO"
 
 [node name="Message" type="Label" parent="Card/Content"]

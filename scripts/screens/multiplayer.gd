@@ -77,7 +77,8 @@ func _bind_controls() -> void:
 		slot.slot_invite.pressed.connect(_invite)
 		cards.append(slot)
 	var dev_toggle: Button = $Lobby/DevToggle
-	dev_toggle.visible = "--developer-mode" in OS.get_cmdline_user_args() and service.has_method("simulate_join")
+	dev_toggle.visible = false
+	demo.visible = false
 	dev_toggle.pressed.connect(func(): demo.visible = not demo.visible)
 	$Lobby/DevControls/SimulateJoin.pressed.connect(func(): service.simulate_join())
 	$Lobby/DevControls/RemoteReady.pressed.connect(func(): service.simulate_remote_ready())

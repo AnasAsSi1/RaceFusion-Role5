@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="root"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 
 [sub_resource type="StyleBoxFlat" id="face"]
 bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)

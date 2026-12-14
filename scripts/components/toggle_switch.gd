@@ -2,7 +2,7 @@ extends HBoxContainer
 class_name RFToggleSwitch
 
 signal toggled(value: bool)
-const FONT := preload("res://assets/fonts/Rajdhani-SemiBold.ttf")
+const FONT := preload("res://assets/fonts/Orbitron-SemiBold.ttf")
 @export var label_text := "OPTION"
 @export var button_pressed := false
 @onready var _toggle: CheckButton = $Toggle

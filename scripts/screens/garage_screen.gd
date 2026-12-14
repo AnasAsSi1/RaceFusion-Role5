@@ -170,7 +170,7 @@ func refresh_from_saved_selection() -> void:
 	_car_art.texture = load(vehicle.art)
 	_car_art.modulate.a = 1.0
 	for paint: Dictionary in CATALOG.PAINTS:
-		_color_buttons[paint.id].text = "●   " + tr(paint.name)
+		_color_buttons[paint.id].text = tr(paint.name)
 	_name_label.text = vehicle.name
 	_class_label.text = vehicle.class
 	_update_vehicle_brief(vehicle)

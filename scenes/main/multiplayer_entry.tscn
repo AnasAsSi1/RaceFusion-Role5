@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Theme" path="res://themes/race_fusion_theme.tres" id="theme"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="medium"]
 [ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
 [ext_resource type="Script" path="res://scripts/components/input_field.gd" id="line_edit"]
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
@@ -131,7 +131,7 @@ custom_minimum_size = Vector2(0, 52)
 placeholder_text = "Enter six letters or digits"
 max_length = 24
 theme_override_fonts/font = ExtResource("medium")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("input_frame")
 script = ExtResource("line_edit")
 
@@ -207,7 +207,7 @@ offset_bottom = 1025
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.682353, 0.733333, 0.823529, 1.000000)
 theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 text = "LOCAL MULTIPLAYER PREVIEW"
 
 

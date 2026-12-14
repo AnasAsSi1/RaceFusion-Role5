@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/components/navigation_bar.gd" id="navigation"]
 [ext_resource type="Script" path="res://scripts/components/primary_button.gd" id="primary"]
 [ext_resource type="Script" path="res://scripts/components/secondary_button.gd" id="secondary"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-SemiBold.ttf" id="font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-SemiBold.ttf" id="font"]
 
 [sub_resource type="StyleBoxFlat" id="primary"]
 bg_color = Color(0.960784, 0.960784, 0.000000, 1.000000)

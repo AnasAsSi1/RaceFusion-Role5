@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hud/race_announcement.gd" id="root"]
-[ext_resource type="FontFile" path="res://assets/fonts/Rajdhani-Bold.ttf" id="bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="bold"]
 
 [sub_resource type="StyleBoxFlat" id="banner"]
 bg_color = Color(0.035294, 0.054902, 0.125490, 0.901961)

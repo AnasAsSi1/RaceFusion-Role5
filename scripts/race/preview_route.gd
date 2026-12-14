@@ -34,3 +34,5 @@ func map_position(progress: float, lane: float) -> Vector2:
 	var sample := curve.sample_baked_with_rotation(clampf(progress, 0.0, 1.0) * curve.get_baked_length())
 	return (sample.origin + sample.y * lane - ORIGIN) / EXTENT
 
+func to_map(point: Vector2) -> Vector2:
+	return (point - ORIGIN) / EXTENT

@@ -52,9 +52,19 @@ func refresh_labels() -> void:
 		var button: Button = buttons[item.id]
 		var label := TranslationServer.translate(item.get("label", "ACTION"))
 		var arabic: bool = GameSettings.saved.language == "ar"
-		button.text = str(label) if arabic else button.get_meta("authored_text", "%02d     %s    %s" % [index + 1, item.get("icon", "›"), label])
-		button.add_theme_font_override("font", GameSettings.arabic_font if arabic else button.get_meta("navigation_font"))
 
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+
+		if arabic:
+			button.text = str(label)
+		else:
+			button.text = "    %02d    %s    %s" % [
+				index + 1,
+				item.get("icon", "›"),
+				label
+			]
+
+		button.add_theme_font_override("font", GameSettings.arabic_font if arabic else button.get_meta("navigation_font"))
 
 func _on_button_pressed(item_id: StringName) -> void:
 	item_selected.emit(item_id)
