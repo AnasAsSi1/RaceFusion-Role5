@@ -17,7 +17,7 @@ A stylized 2D street-racing project with underground garages, neon-lit streets a
 
 RACE FUSION brings vehicle customization, race setup and a local 1v1 lobby into one neon street-racing experience. FUSION AI offers guidance on vehicles, tracks and race modes. *Asphalt Legends Unite* and *Need for Speed Unbound* served as visual inspiration.
 
-The **Role 1 UI foundation is complete**. The HUD plays scripted race telemetry, the lobby simulates matches locally, and FUSION AI answers from local catalog data. Driving mechanics, multiplayer networking and live LLM integration are pending team implementation.
+The **Role 1 UI foundation** supports Role 2 driving and race telemetry. This checkout includes [Role 5's playable fourth circuit](#role-5-contribution). The lobby simulates matches locally and FUSION AI answers from local catalog data.
 
 ## Getting started
 
@@ -168,6 +168,19 @@ Ask about cars, tracks or race modes using suggested or typed questions. The loc
 - Persistent settings, English and Arabic localization, and the FUSION AI conversation interface.
 - Four editable 64 px TileSets with terrain sets and custom data, three music loops and 19 sound cues.
 
+## Role 5 contribution
+
+**Anas Assi — Advanced Level Design & Development**
+
+Level 4, **Neon Chaos**, is a purple and red circuit with ten physical barriers, a central chicane and a computer opponent. Win by finishing five valid laps first within 55 seconds. The track preview, minimap, checkpoint placement and collision boundaries use the same editable curve.
+
+1. Open this Role 5 checkout's `project.godot` in Godot 4.7.2. Wait for asset imports and press **F5**.
+2. Choose **Start Racing → Level 04 / Extreme → Start Race**. Wait for **GO**.
+3. Use **↑** to accelerate, **← / →** to steer and **↓** to brake or reverse. Hold **Space** while accelerating for nitro. Follow the arrows to the left from the grid.
+4. Press **Esc** to pause. Use **Restart Race** for a fresh countdown or **Leave Race** to return to selection. After the race, choose **Race Again** or **Change Difficulty** to inspect your records.
+
+See the [Role 5 final report](docs/ROLE_5_FINAL_REPORT.md) for architecture, demonstration and repeatable tests, and the [requirements checklist](docs/ROLE_5_REQUIREMENTS_CHECKLIST.md) for evidence.
+
 ## Design system
 
 | Element | Implementation |
@@ -210,6 +223,7 @@ docs/                  Guides, verification, notices and screenshots
 | Role 2 | Gameplay and GDScript | Create when work starts | Pending integration |
 | Role 3 | Multiplayer networking | Create when work starts | Pending integration |
 | Role 4 | LLM integration | Create when work starts | Pending integration |
+| Role 5 | Advanced Level Design & Development · Anas Assi | Local Role 5 checkout | Neon Chaos implemented and tested |
 
 Develop on your role branch and open a pull request into `main`. For example, to start gameplay work:
 
@@ -236,7 +250,7 @@ Open the named scenes in Godot 2D with the game stopped. Select authored control
 
 ### Fixed solo difficulty
 
-From Start Racing choose Easy (1 lap, no cap), Medium (3 laps, fixed cap), or Hard (5 laps, shorter cap). The approved timing policy is displayed separately from simulated telemetry. See [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) for editor and geometry details.
+From Start Racing choose Easy (1 lap, unlimited), Medium (3 laps, 60 seconds), Hard (3 laps, 60 seconds) or Extreme (5 laps, 55 seconds). See [Gameplay handover](docs/GAMEPLAY_HANDOVER.md) for the original editor workflow and the [Role 5 report](docs/ROLE_5_FINAL_REPORT.md) for Neon Chaos.
 
 ## Verification and limitations
 

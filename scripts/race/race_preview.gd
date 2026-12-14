@@ -18,7 +18,7 @@ const GRID := preload("res://scripts/race/grid.gd")
 
 var obstacle_grid := GRID.new()
 
-@export_enum("Easy", "Medium", "Hard") var editor_difficulty := 0:
+@export_enum("Easy", "Medium", "Hard", "Extreme") var editor_difficulty := 0:
 	set(value):
 		editor_difficulty = value
 		if Engine.is_editor_hint() and is_node_ready():
@@ -54,7 +54,7 @@ func setup(settings: Dictionary, roster: Array[Dictionary], local_id: String, co
 			"id": "computer_ai",
 			"username": "PLAYER2",
 			"vehicle_id": "phantom_rx",
-			"paint_id": race_roster[0].get("paint_id"),
+			"paint_id": "white" if settings.track_id == "neon_chaos" else race_roster[0].get("paint_id"),
 			"avatar_id": "helmet",
 			"connected": true
 		})
@@ -121,6 +121,8 @@ func _ready() -> void:
 		var car: Node2D = player if local else opponent
 		_apply_demo_model(car, racer.vehicle_id)
 		car.setup(racer, local)
+		if local and track.id == "neon_chaos":
+			provider.state.max_speed = car.NITRO_MAX_SPEED
 		_resize_race_car(car)
 		sprites[racer.id] = car
 
@@ -285,7 +287,12 @@ func _present_frame(state: MODEL) -> void:
 					if state.configuration.track_id == "neon_district":
 						lap_seconds = 18.0
 
+				if provider.fixed_ai_seconds > 0:
+					lap_seconds = provider.fixed_ai_seconds
 				var ai_speed: float = track_length / lap_seconds
+				if provider.fixed_ai_seconds > 0:
+					# Accelerate off the grid alongside the player.
+					ai_speed *= minf(1.0, state.elapsed / 2.0)
 				var distance: float = car.get_meta("ai_distance", 0.0)
 				var step: float = ai_speed * get_process_delta_time()
 
@@ -329,6 +336,8 @@ func _move_computer(car: CharacterBody2D, curve: Curve2D, distance: float, signe
 	var next_distance: float = _ai_route_offset(distance + signed_step, track_length)
 	var guide: Transform2D = curve.sample_baked_with_rotation(next_distance)
 	var preferred: float = lane if remaining > 0.0 else -19.0
+	if provider.fixed_ai_seconds > 0 and remaining <= 0.0:
+		preferred = -19.0 if provider.state.elapsed < 1.8 else -6.0
 	var candidates: Array[float] = [preferred, current_lane, 0.0, 19.0, -19.0, 35.0, -35.0, 45.0, -45.0]
 
 	# Test candidate forward motions before committing to a lane.
@@ -550,6 +559,10 @@ func _on_vehicle_crossed(gate_id: StringName, _gate_role: int, vehicle: Node2D) 
 	var last_checkpoint := "Checkpoint1" if is_hard else "Checkpoint3"
 
 	var gate := str(gate_id)
+	if provider.state.configuration.track_id == "neon_chaos":
+		var crossing: Area2D = world.get_node("Gates/" + gate)
+		if vehicle.get_real_velocity().dot(crossing.transform.x) <= 0.0:
+			return
 
 	if gate == first_checkpoint:
 		if checkpoints_passed[id] == 0:

@@ -26,6 +26,16 @@ const LEVELS := [
 		"lap_label": "3 LAPS",
 		"limit_label": "60 SECONDS"
 	},
+	{
+		"id": "extreme",
+		"track_id": "neon_chaos",
+		"title": "LEVEL 04  /  EXTREME",
+		"laps": 5,
+		"lap_label": "5 LAPS",
+		"limit_label": "55 SECONDS",
+		"seconds": 55,
+		"ai_lap_seconds": 10.25
+	},
 ]
 
 

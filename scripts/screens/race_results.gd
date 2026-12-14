@@ -26,7 +26,7 @@ var editor_result := 0:
 		if Engine.is_editor_hint() and is_node_ready():
 			_preview_result()
 
-@export_enum("Legacy", "Easy", "Medium", "Hard") var editor_difficulty := 0:
+@export_enum("Legacy", "Easy", "Medium", "Hard", "Extreme") var editor_difficulty := 0:
 	set(value):
 		editor_difficulty = value
 		if Engine.is_editor_hint() and is_node_ready():
@@ -145,6 +145,8 @@ func _present_statistics(panel: Control, items: Array) -> void:
 		if cell.visible:
 			cell.get_node("Caption").text = items[index][0]
 			cell.get_node("Value").text = items[index][1]
+			if result.get("difficulty_id") == "extreme" and items[index][0] == "LAPS COMPLETED":
+				cell.get_node("Value").text_direction = Control.TEXT_DIRECTION_LTR
 
 func _present_leaderboard() -> void:
 	var rankings: Array = result.get("rankings", [])
@@ -198,6 +200,8 @@ func _statistics(local: Dictionary) -> Array:
 
 		if lap_number != null:
 			caption = "BEST LAP · LAP %d" % int(lap_number)
+			if result.get("difficulty_id") == "extreme":
+				caption = "%s · %s %d" % [tr("BEST LAP"), tr("LAP"), int(lap_number)]
 
 		items.append([caption, UI.timecode(local.best_lap_seconds)])
 

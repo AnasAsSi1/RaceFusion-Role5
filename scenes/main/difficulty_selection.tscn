@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7bk6ps5pe3q6" path="res://scripts/screens/difficulty_selection.gd" id="controller"]
 [ext_resource type="Texture2D" uid="uid://bo7m8d4pgm56e" path="res://assets/tracks/neon_district.png" id="Easy"]
+[ext_resource type="Texture2D" path="res://assets/tracks/neon_chaos.svg" id="Extreme"]
 [ext_resource type="FontFile" path="res://assets/fonts/Orbitron-Bold.ttf" id="font"]
 [ext_resource type="Texture2D" uid="uid://bp5hxq8o20nel" path="res://assets/backgrounds/neon_garage.png" id="garage"]
 [ext_resource type="Texture2D" uid="uid://bg5dds7xen7n1" path="res://assets/tracks/midnight_ridge.png" id="Hard"]
@@ -96,10 +97,10 @@ script = ExtResource("secondary")
 default_minimum_size = Vector2(0, 0)
 
 [node name="Cards" type="Control" parent="." unique_id=154440717]
-anchors_preset = 0
+anchor_right = 1.0
 offset_left = 60.0
 offset_top = 220.0
-offset_right = 1860.0
+offset_right = -60.0
 offset_bottom = 685.0
 mouse_filter = 2
 
@@ -610,6 +611,180 @@ offset_bottom = 458.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("selection")
 
+[node name="Extreme" type="Button" parent="Cards"]
+clip_contents = true
+layout_mode = 0
+offset_left = 1214.0
+offset_right = 1800.0
+offset_bottom = 458.0
+mouse_default_cursor_shape = 2
+accessibility_name = "NEON CHAOS"
+flat = true
+
+[node name="Surface" type="ColorRect" parent="Cards/Extreme"]
+layout_mode = 0
+offset_right = 586.0
+offset_bottom = 458.0
+mouse_filter = 2
+color = Color(0.055, 0.075, 0.137, 1)
+
+[node name="TrackArtwork" type="TextureRect" parent="Cards/Extreme"]
+layout_mode = 0
+offset_right = 586.0
+offset_bottom = 205.0
+mouse_filter = 2
+texture = ExtResource("Extreme")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ArtworkShade" type="ColorRect" parent="Cards/Extreme"]
+layout_mode = 0
+offset_right = 586.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.82)
+
+[node name="LevelNumber" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 174.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.78, 0.47, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 31
+text = "LEVEL 04"
+
+[node name="Difficulty" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 16.0
+offset_right = 510.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+text = "EXTREME"
+
+[node name="MapPlate" type="ColorRect" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 80.0
+offset_right = 570.0
+offset_bottom = 193.0
+mouse_filter = 2
+color = Color(0.035, 0.045, 0.08, 0.84)
+
+[node name="RoutePreview" type="Control" parent="Cards/Extreme"]
+anchors_preset = 0
+offset_left = 382.0
+offset_top = 85.0
+offset_right = 563.0
+offset_bottom = 187.0
+mouse_filter = 2
+script = ExtResource("map")
+use_authored_curve = true
+editor_track_id = "neon_chaos"
+
+[node name="DifficultyIcon" type="Control" parent="Cards/Extreme"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 21.0
+offset_right = -18.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="Bar1" type="Polygon2D" parent="Cards/Extreme/DifficultyIcon"]
+color = Color(1, 0.14, 0.29, 1)
+polygon = PackedVector2Array(6, 34, 13, 34, 21, 18, 14, 18)
+
+[node name="Bar2" type="Polygon2D" parent="Cards/Extreme/DifficultyIcon"]
+color = Color(1, 0.14, 0.29, 1)
+polygon = PackedVector2Array(19, 34, 26, 34, 34, 11, 27, 11)
+
+[node name="Bar3" type="Polygon2D" parent="Cards/Extreme/DifficultyIcon"]
+color = Color(1, 0.14, 0.29, 1)
+polygon = PackedVector2Array(32, 34, 39, 34, 47, 4, 40, 4)
+
+[node name="Bar4" type="Polygon2D" parent="Cards/Extreme/DifficultyIcon"]
+color = Color(1, 0.14, 0.29, 1)
+polygon = PackedVector2Array(45, 34, 52, 34, 60, -3, 53, -3)
+
+[node name="TrackName" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 220.0
+offset_right = 570.0
+offset_bottom = 272.0
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+text = "NEON CHAOS"
+
+[node name="LapCount" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 279.0
+offset_right = 147.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.78, 0.47, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 29
+text = "5 LAPS"
+
+[node name="TimeLimit" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 282.0
+offset_right = 569.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0.78, 0.47, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "55 SECONDS"
+
+[node name="Description" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 327.0
+offset_right = 566.0
+offset_bottom = 392.0
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+text = "Thread ten barriers through a neon chicane."
+autowrap_mode = 3
+
+[node name="SelectionStrip" type="ColorRect" parent="Cards/Extreme"]
+layout_mode = 0
+offset_top = 407.0
+offset_right = 586.0
+offset_bottom = 458.0
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.22, 1)
+
+[node name="SelectLabel" type="Label" parent="Cards/Extreme"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 411.0
+offset_right = 566.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(0.32, 0.94, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+text = "SELECT LEVEL"
+
+[node name="Selected" type="Panel" parent="Cards/Extreme"]
+visible = false
+layout_mode = 0
+offset_right = 586.0
+offset_bottom = 458.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("selection")
+
 [node name="Review" type="Control" parent="." unique_id=729065987]
 anchors_preset = 0
 offset_left = 60.0
@@ -718,3 +893,4 @@ default_minimum_size = Vector2(0, 0)
 [connection signal="pressed" from="Cards/Medium" to="." method="select_difficulty" binds= [1]]
 [connection signal="pressed" from="Cards/Hard" to="." method="select_difficulty" binds= [2]]
 [connection signal="pressed" from="Review/StartRace" to="." method="_start"]
+[connection signal="pressed" from="Cards/Extreme" to="." method="select_difficulty" binds= [3]]

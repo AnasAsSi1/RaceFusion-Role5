@@ -23,6 +23,7 @@ var countdown_elapsed := 0.0
 var result: Dictionary = {}
 var order: Array[String] = []
 var actual_completed_laps := 0
+var fixed_ai_seconds := 0.0
 var peak_speed := 0.0
 var actual_speed := 0.0
 var actual_nitro := 1.0
@@ -36,7 +37,10 @@ func _init(settings: Dictionary, roster: Array[Dictionary], local_id: String, ro
 
 	match settings.mode_id:
 		"circuit":
-			if state.configuration.track_id == "midnight_ridge":
+			if settings.get("difficulty_id") == "extreme":
+				duration = state.remaining
+				fixed_ai_seconds = preload("res://scripts/data/difficulty_presets.gd").by_id("extreme").ai_lap_seconds
+			elif state.configuration.track_id == "midnight_ridge":
 				state.total_laps = 3
 				duration = 60.0
 				state.remaining = 60.0
@@ -174,7 +178,7 @@ func _update_positions() -> void:
 				"midnight_ridge":
 					ai_lap_seconds = 19.0
 
-			point = state.elapsed / ai_lap_seconds
+			point = state.elapsed / (fixed_ai_seconds if fixed_ai_seconds > 0 else ai_lap_seconds)
 
 		projected_progress[racer.id] = point
 

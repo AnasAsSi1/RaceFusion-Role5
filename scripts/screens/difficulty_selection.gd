@@ -7,7 +7,7 @@ signal level_confirmed(level: Dictionary)
 const LEVELS := preload("res://scripts/data/difficulty_presets.gd")
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 
-@export_enum("Easy", "Medium", "Hard") var editor_difficulty := 0:
+@export_enum("Easy", "Medium", "Hard", "Extreme") var editor_difficulty := 0:
 	set(value):
 		editor_difficulty = value
 		if Engine.is_editor_hint() and is_node_ready():
@@ -18,6 +18,8 @@ var selected := 0
 
 func _ready() -> void:
 	_resize_fonts(self)
+	$Cards.resized.connect(_layout_cards)
+	_layout_cards()
 	select_difficulty(editor_difficulty if Engine.is_editor_hint() else selected)
 
 	if not Engine.is_editor_hint():
@@ -26,6 +28,16 @@ func _ready() -> void:
 		if GameSettings.live.motion:
 			modulate.a = 0.0
 			create_tween().tween_property(self, "modulate:a", 1.0, 0.32)
+
+
+func _layout_cards() -> void:
+	var gap := 16.0
+	var count := $Cards.get_child_count()
+	var width := clampf(($Cards.size.x - gap * (count - 1)) / count, 1.0, 586.0)
+	var margin: float = ($Cards.size.x - count * width - (count - 1) * gap) / 2
+	for card in $Cards.get_children():
+		card.scale = Vector2.ONE * width / 586.0
+		card.position = Vector2(margin + card.get_index() * (width + gap), (465 - 458 * card.scale.y) / 2)
 
 
 func select_difficulty(index: int) -> void:
@@ -57,21 +69,11 @@ func select_difficulty(index: int) -> void:
 	if not Engine.is_editor_hint():
 		record = RaceSave.get_record(level.track_id)
 
-	if record.is_empty():
-		$Review/LapCount.text = "BEST TIME: --"
-		$Review/TimeLimit.text = "BEST LAP: --"
-		$Review/DemoNotice.text = "TOP SPEED: --     |     WINS: 0     |     LOSSES: 0"
-
-	else:
-		$Review/LapCount.text = "BEST TIME: " + format_time(record.get("best_time", INF))
-
-		$Review/TimeLimit.text = "BEST LAP: " + format_time(record.get("best_lap", INF))
-
-		$Review/DemoNotice.text = "TOP SPEED: %d KM/H     |     WINS: %d     |     LOSSES: %d" % [
-			roundi(record.get("top_speed", 0.0)),
-			record.get("wins", 0),
-			record.get("losses", 0)
-		]
+	$Review/LapCount.text = tr("BEST TIME: %s") % format_time(record.get("best_time", INF))
+	$Review/TimeLimit.text = tr("BEST LAP: %s") % format_time(record.get("best_lap", INF))
+	var speed := "--" if record.is_empty() else tr("%d KM/H") % roundi(record.get("top_speed", 0.0))
+	$Review/DemoNotice.text = tr("TOP SPEED: %s     |     WINS: %d     |     LOSSES: %d") % [
+		speed, record.get("wins", 0), record.get("losses", 0)]
 
 	# Update track preview
 	$Review/RoutePreview.show_authored_track(level.track_id)

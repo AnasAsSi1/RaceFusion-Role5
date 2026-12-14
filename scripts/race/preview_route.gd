@@ -3,6 +3,7 @@ extends RefCounted
 ## Shares the conceptual path between the illustration and the demo telemetry.
 
 const ROUTES := {
+	"neon_chaos": preload("res://scenes/race/tracks/neon_chaos_route.tres"),
 	"neon_district": preload("res://scenes/race/tracks/neon_district_route.tres"),
 	"port_after_dark": preload("res://scenes/race/tracks/port_after_dark_route.tres"),
 	"midnight_ridge": preload("res://scenes/race/tracks/midnight_ridge_route.tres"),

@@ -18,7 +18,7 @@ const LIMITS := [0, 180, 300, 600]
 
 static func supported(track: Dictionary, mode: String, context: String) -> bool:
 	if context == MULTIPLAYER:
-		return not track.is_empty() and mode == "circuit"
+		return not track.is_empty() and track.id != TRACKS.CHAOS.id and mode == "circuit"
 
 	return mode in track.get("modes", [])
 
@@ -51,6 +51,7 @@ static func build(track_id: String, mode_id: String, laps: int, limit: int, cont
 static func fixed_preview(level: Dictionary) -> Dictionary:
 	var settings := build(level.track_id, "circuit", level.laps, 0, SOLO)
 	settings.difficulty_id = level.id
+	settings.time_limit_seconds = level.get("seconds")
 	settings.valid = is_valid(settings, SOLO)
 	return settings
 
@@ -68,7 +69,7 @@ static func is_valid(settings: Dictionary, context: String) -> bool:
 	var mode: String = str(settings.get("mode_id", ""))
 
 	if online:
-		if track.is_empty():
+		if track.is_empty() or track.id == TRACKS.CHAOS.id:
 			return false
 
 		var expected_laps: int = 1 if settings.track_id == "neon_district" else 3
@@ -90,7 +91,7 @@ static func is_valid(settings: Dictionary, context: String) -> bool:
 			and track.get("id") == level.track_id
 			and settings.get("laps") == level.laps
 			and settings.has("time_limit_seconds")
-			and settings.time_limit_seconds == null
+			and settings.time_limit_seconds == level.get("seconds")
 		)
 
 	if not supported(track, mode, context) or not settings.has("laps") or not settings.has("time_limit_seconds"):

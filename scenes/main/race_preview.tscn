@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bti0lby5v3hl3"]
 
+[ext_resource type="PackedScene" path="res://scenes/race/tracks/neon_chaos.tscn" id="chaos"]
 [ext_resource type="Script" uid="uid://bompnq4xsr681" path="res://scripts/race/race_preview.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://b0ylyvfrvxfcu" path="res://scenes/race/tracks/neon_district.tscn" id="2"]
 [ext_resource type="Script" uid="uid://b8ib3l8jq2s6p" path="res://scripts/race/preview_atmosphere.gd" id="3"]
@@ -1182,6 +1183,9 @@ size = Vector2(48, 82)
 script = ExtResource("1")
 
 [node name="World" type="Node2D" parent="." unique_id=746034504]
+
+[node name="NeonChaos" parent="World" instance=ExtResource("chaos")]
+visible = false
 
 [node name="NeonDistrict" parent="World" unique_id=361954808 instance=ExtResource("2")]
 show_editor_vehicles = false
