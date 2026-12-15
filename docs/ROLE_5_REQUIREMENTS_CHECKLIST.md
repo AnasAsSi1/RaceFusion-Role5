@@ -1,39 +1,35 @@
 # Role 5 requirements checklist
 
-**Anas Assi · Advanced Level Design & Development · Neon Chaos**
+**Anas Assi · Advanced Level Design & Development · Stage 7 · Neon Chaos · Godot 4.7.2**
 
-The [final report](ROLE_5_FINAL_REPORT.md) gives launch steps, test commands, exact file paths and results. The [Godot test scene](../scenes/qa/neon_chaos_qa.tscn) runs the [verification script](../scripts/qa/neon_chaos_qa.gd).
+**461/461 automated checks passed** including all 384 existing checks across Vortex GT, Phantom RX and Inferno RS. Each passed 128 checks across the [race](../scripts/qa/neon_chaos_qa.gd), [controls](../scripts/qa/controls_qa.gd) and [reverse](../scripts/qa/reverse_qa.gd) suites. See the [final report](ROLE_5_FINAL_REPORT.md) for setup, timings and reproduction commands.
 
-## Configuration and circuit
+## Stage 7 multiplayer simulation
 
-- [x] **Level 04 / Extreme** uses difficulty `extreme` and track `neon_chaos`. Verified in [presets](../scripts/data/difficulty_presets.gd) and [track catalog](../scripts/data/track_catalog.gd).
-- [x] **Solo player vs computer** starts two cars and stays outside multiplayer selection. Verified in [configuration](../scripts/data/race_configuration.gd) and [race setup](../scripts/race/race_preview.gd).
-- [x] **Five laps in 55 seconds** is five seconds shorter than Hard. Launch checks verified all four presets and the timeout result.
-- [x] **Closed 2D circuit** has a central chicane, corners, starting grid, checkered line, directional arrows and purple/red rails. Verified by [curve](../scenes/race/tracks/neon_chaos_route.tres), [drawing code](../scripts/race/neon_chaos.gd), rendered HUD and full races.
-- [x] **Exactly ten physical obstacles** appear as editable instances in the [track scene](../scenes/race/tracks/neon_chaos.tscn). Each [barrier](../scenes/race/tracks/neon_barrier.tscn) registered in the physics world and blocked a swept car body.
-- [x] **Editable geometry** uses a Path2D and a tool script to rebuild boundaries and gate positions. Obstacle transforms remain independently editable.
-- [x] **Inner and outer boundaries** blocked test movement. Reverse and incomplete crossings earned no lap.
-- [x] **Computer tuning and feasibility** were checked through five-lap computer wins and player wins with all three models. Automated player times ranged from 42.15 to 42.45 seconds.
+- [x] [New integration suite](../scripts/qa/neon_multiplayer_qa.gd) passed 43 developer-mode checks and three normal-launch checks. The [original lobby suite](../scripts/qa/multiplayer_qa.gd) passed 31 checks.
+- [x] Simulation controls remain hidden on normal launch. Developer mode supports joining, Ready changes and departure. Both racers must be ready for the host to start. Changing tracks resets readiness.
+- [x] The fourth circuit card shows the authored Extreme route. Invalid lap counts, time limits, difficulties and modes are rejected.
+- [x] The simulated opponent led all five stages and won in 50.15 s. All twelve devices shared the stage clock. Room results, rematch, blast defeat, timeout, reverse steering and return to lobby passed.
+- [x] Levels 1–3 launched with their original rules and responded to acceleration through the lobby.
+- [ ] Cross-device play requires the pending networking integration. These checks use one local process.
 
-## Interface and race lifecycle
+## Stage 6 features and Single Player regressions
 
-- [x] **Fourth card** shows artwork, description, difficulty, name, laps, time, preview and selection state. It uses the existing scene theme, Orbitron and selection animation. Bounds checks passed at 1280 and 1920 logical widths.
-- [x] **Start Racing → Extreme → Start Race** worked through the menu and button signals. The card, review and minimap matched the authored route.
-- [x] **Live HUD** displayed speed, remaining time, laps 1 through 5, position, mode, nitro and minimap. Verified by [HUD code](../scripts/hud/gameplay_hud.gd), telemetry checks and captures.
-- [x] **Race outcomes** produced You Win, You Lose and Time Expired. The [provider](../scripts/race/mock_race_provider.gd) stopped the clock at 55 seconds for timeout and returned no winner.
-- [x] **Pause and restart** froze elapsed time and recreated the race through the confirmation dialog. Race Again restored the countdown, clock and empty lap state.
-- [x] **Results and navigation** returned to Extreme through Change Difficulty. The graphical run returned to the main menu.
-- [x] **Personal records** reloaded from disk with a best time, best lap, one additional win and two additional losses per test run.
-- [x] **English and Arabic** selection, HUD, pause and timeout results were captured and reviewed. The corrected Arabic completed-lap fraction displayed 0 / 5. Branded names stay in Latin script.
+- [x] The [README](../README.md) preserves the original team credits and identifies Anas Assi’s Role 5 contribution.
+- [x] Extreme remains a solo five-lap, 55-second race. All four difficulty cards fit at the two tested logical widths.
+- [x] Closed editable circuit with hairpins, chicanes, gates and roundabout. The card, review and minimap match the authored curve.
+- [x] Inner rail, outer rail and island chord blocked swept motion. Reverse and incomplete gates earned no lap. All winning runs visited the roundabout on each lap.
+- [x] Ten primary devices. Four tires and three sliders blocked swept car bodies. Three timed circles complete the set. Each slider moved during sampling.
+- [x] Safe, warning, active and cooldown overlap checks passed. A stationary player in a live circle reached Game Over. English and Arabic results identify the cause.
+- [x] The computer chose an avoidance lane during warning and completed five laps in 50.15 s against a stationary player.
+- [x] Two ice surfaces are separate from Obstacles. Live player grip dropped and recovered. Steering and brake code use the same grip factor.
+- [x] All five stages occurred during each driving run. Pausing froze stage and race clocks. Restart reset the stage, pulse clock and slider visibility.
+- [x] The leader advances both cars through Hairpins, Moving Gates, Blast Zones, Ice Sectors and Final Chaos. The last stage increases slider travel and blast duration and reduces ice grip to 52%.
+- [x] **Race · 153/153.** Five-lap wins took 47.05 s (Phantom RX), 47.80 s (Vortex GT) and 48.50 s (Inferno RS). Computer win, blast defeat, timeout, restart and record reload passed.
+- [x] **Controls · 189/189.** Up with Left or Right maintained forward travel from four headings on normal and reduced grip. Nitro steering and steering away from contact passed.
+- [x] **Reverse · 42/42.** Down takes priority during key overlap, brakes and then reverses. Each car backed away from walls and tires by over 14 units in 0.3 s and sustained over 140 units of backward travel in 1.5 s. Both reverse turns, release to coast and return to forward driving passed using injected keyboard events.
+- [x] English and Arabic graphical captures cover selection, racing, escalation, countdowns, bursts, pause and both defeat screens.
+- [x] Levels 1–3 passed launch, map, movement and navigation checks. Their track resources were untouched.
+- [ ] Human playtesting, audible sound review, forced computer elimination, timed recovery and full-length original-level regression races remain outside the recorded checks.
 
-## Verification and handover
-
-- [x] Godot 4.7.2 imported the project and started the main scene. A resource scan checked all 89 GDScripts. See the report for the initial import failure and successful repeats.
-- [x] All 36 gameplay checks passed for each vehicle, totaling 108 passes. Graphical review covered eight captures.
-- [x] Easy, Medium and Hard retained their authored previews, race settings, driving response and return navigation. Their scenes and vehicle files have no changes.
-- [x] [README](../README.md) credits Anas Assi and retains the original team credits. The final report describes ownership, testing, launch and demonstration.
-- [x] Test profiles, screenshots, logs and imported caches stay in ignored `.godot/`. Source resource descriptors remain with their assets.
-
-## Limits of the evidence
-
-Human playtesting is still useful for judging difficulty. Full original-level races, audio fidelity and cross-platform rendering were not tested. The existing English Hard description in the Arabic view was left unchanged.
+The [track scene](../scenes/race/tracks/neon_chaos.tscn) references the new [device script](../scripts/race/chaos_device.gd) and existing barrier scene. Preserve the new script UID alongside it.

@@ -358,6 +358,11 @@ size_flags_horizontal = 3
 tooltip_text = "Sharp switchbacks cut across the ridge. The downhill run leaves little room for mistakes."
 track_id = "midnight_ridge"
 
+[node name="NeonChaos" parent="Content/TrackSelect/Cards" instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+track_id = "neon_chaos"
+
 [node name="TrackNavigation" type="HBoxContainer" parent="Content/TrackSelect" unique_id=277022498]
 layout_mode = 0
 offset_left = 1052.0

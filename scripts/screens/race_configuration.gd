@@ -62,8 +62,6 @@ func setup(initial: Dictionary, entry_context: String, locked: bool) -> void:
 	context = entry_context
 	read_only = locked
 	saved = initial.duplicate() if RACE.is_valid(initial, context) else RACE.defaults(context)
-	if context == RACE.MULTIPLAYER:
-		saved = RACE.build(saved.track_id, "circuit", 1 if saved.track_id == "neon_district" else 3, 0, context)
 	draft = saved.duplicate()
 	tier_laps = int(draft.laps) if draft.laps != null else 3
 	tier_limit = int(draft.time_limit_seconds) if draft.time_limit_seconds != null else 0
@@ -78,6 +76,9 @@ func _ready() -> void:
 	if draft.is_empty():
 		setup(UIState.solo_race(), RACE.SOLO, false)
 	for card in $Content/TrackSelect/Cards.get_children():
+		if card.track_id == TRACKS.CHAOS.id and context != RACE.MULTIPLAYER:
+			card.hide()
+			continue
 		card.pressed.connect(_select_track.bind(card.track_id))
 		track_cards[card.track_id] = card
 	for mode: String in mode_buttons:
@@ -120,8 +121,11 @@ func _refresh(change_photo: bool, animated: bool = true) -> void:
 	track_description.text = track.description
 	track_difficulty.text = "%s   /   %s" % [tr(track.environment), tr(track.difficulty)]
 	track_difficulty.add_theme_color_override("font_color", track.accent)
-	var points: Array = track.get("sprint_route", track.route) if draft.mode_id == "sprint" else track.route
-	route_view.set_route(points, track.accent)
+	if track.id == TRACKS.CHAOS.id:
+		route_view.show_authored_track(track.id)
+	else:
+		route_view.set_route(track.get("sprint_route", track.route) if draft.mode_id == "sprint" else track.route, track.accent)
+	var points: Array = route_view.route
 	route_label.text = tr("LAYOUT  /  ") + tr("LOOP" if points[0] == points[-1] else "POINT TO POINT")
 	context_label.text = tr("1V1  /  MIN %d · MAX %d") % [draft.min_players, draft.max_players] if online else "SINGLE PLAYER"
 	var hint: String = {"circuit": "Complete the selected number of laps.",
@@ -151,6 +155,9 @@ func _refresh(change_photo: bool, animated: bool = true) -> void:
 		option_title.hide()
 
 		var time_text: String = "NO TIME LIMIT" if draft.track_id == "neon_district" else "60 SECONDS"
+		if track.id == TRACKS.CHAOS.id:
+			time_text = RACE.DIFFICULTY.by_id(draft.difficulty_id).limit_label
+			track_difficulty.text = tr(RACE.DIFFICULTY.by_id(draft.difficulty_id).title)
 
 		mode_hint.text = "DIFFICULTY: %s\nRACE MODE: CIRCUIT RACE\nLAPS: %d\nTIME LIMIT: %s" % [
 			str(track.difficulty).to_upper(),

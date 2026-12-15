@@ -29,12 +29,12 @@ const TRACKS := [
 	}
 ]
 
-# Fixed solo tracks stay out of the configurable multiplayer catalog.
+# Fixed Extreme preset shared by solo and lobby circuits.
 const CHAOS := {
 	"id": "neon_chaos", "name": "NEON CHAOS", "environment": "NIGHT GRID",
 	"difficulty": "EXTREME", "accent": Color("#c477ff"),
 	"art": "res://assets/tracks/neon_chaos.svg",
-	"description": "Thread ten barriers through a neon chicane.",
+	"description": "Take the roundabout and dodge moving gates, timed blasts and ice.",
 	"modes": []
 }
 

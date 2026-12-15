@@ -82,11 +82,11 @@ func setup(state: MODEL, map_layout: PackedVector2Array, show_demo_label := fals
 	context_label.text = ("SIMULATED 1V1" if state.is_multiplayer() else "RACE UI PREVIEW") if show_preview_label else ""
 	var level := RACE.DIFFICULTY.by_id(str(state.configuration.get("difficulty_id", "")))
 	if level.get("id") == "extreme":
-		context_label.text = "PLAYER VS COMPUTER"
+		context_label.text = "SIMULATED 1V1" if state.is_multiplayer() else "PLAYER VS COMPUTER"
 		# Leave both the upper bends and the speed readout clear.
 		notification.custom_minimum_size.y = 72
 		notification.size.y = 72
-		notification.position.y = 120
+		notification.position.y = 922
 		notification.title.add_theme_font_size_override("font_size", 26)
 		speedometer.speed_value.add_theme_font_size_override("font_size", 50)
 		speedometer.speed_value.position.y = 24
@@ -211,7 +211,7 @@ func toggle_pause() -> void:
 	pause_open = not pause_open
 	if pause_open:
 		var copy := "RACE CONTINUES IN MULTIPLAYER\nRestart is handled through Rematch." if current.is_multiplayer() else "The race preview is paused."
-		if current.configuration.get("difficulty_id") == "extreme":
+		if not current.is_multiplayer() and current.configuration.get("difficulty_id") == "extreme":
 			copy = tr("PLAYER VS COMPUTER")
 		_update_pause_summary()
 		_present_overlay("RACE MENU" if current.is_multiplayer() else "PAUSED", copy, true)

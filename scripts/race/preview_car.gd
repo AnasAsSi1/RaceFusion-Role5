@@ -30,6 +30,8 @@ var age := 0.0
 
 # Driving state
 var driving_enabled := false
+var road_grip := 1.0
+var neon_chaos_controls := false
 var current_speed := 0.0
 var nitro_amount := 1.0
 var nitro_active := false
@@ -178,7 +180,9 @@ func _physics_process(delta: float) -> void:
 		nitro_active = false
 		return
 
-	var accelerating := Input.is_action_pressed("accelerate")
+	var braking := Input.is_action_pressed("brake")
+	# Let Down interrupt throttle and nitro during a key transition.
+	var accelerating := Input.is_action_pressed("accelerate") and not (neon_chaos_controls and braking)
 
 	# Nitro activation
 	nitro_active = (
@@ -208,8 +212,8 @@ func _physics_process(delta: float) -> void:
 		elif current_speed <= MAX_SPEED:
 			current_speed += ACCELERATION * delta
 
-	elif Input.is_action_pressed("brake"):
-		current_speed -= BRAKING * delta
+	elif braking:
+		current_speed -= BRAKING * road_grip * delta
 
 	else:
 		current_speed = move_toward(
@@ -247,8 +251,13 @@ func _physics_process(delta: float) -> void:
 	)
 
 	if absf(current_speed) > 5.0:
-		rotation += steering * TURN_SPEED * delta * signf(current_speed)
+		rotation += steering * road_grip * TURN_SPEED * delta * signf(current_speed)
 
 	velocity = Vector2.UP.rotated(rotation) * current_speed
 
 	move_and_slide()
+
+	# A wall can stop the body while the throttle keeps adding speed.
+	# Discard that speed only at a standstill, preserving glancing slides.
+	if neon_chaos_controls and get_slide_collision_count() > 0 and get_real_velocity().length() < 5.0:
+		current_speed = 0.0

@@ -5,7 +5,7 @@ extends Button
 const DESIGN := preload("res://themes/race_fusion_design.gd")
 const TRACKS := preload("res://scripts/data/track_catalog.gd")
 
-@export_enum("neon_district", "port_after_dark", "midnight_ridge") var track_id := "neon_district":
+@export_enum("neon_district", "port_after_dark", "midnight_ridge", "neon_chaos") var track_id := "neon_district":
 	set(value):
 		track_id = value
 		if is_node_ready():

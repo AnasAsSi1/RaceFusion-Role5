@@ -473,3 +473,15 @@ BEST TIME: %s,أفضل وقت: %s
 BEST LAP: %s,أفضل لفة: %s
 TOP SPEED: %s     |     WINS: %d     |     LOSSES: %d,السرعة القصوى: %s     |     الفوز: %d     |     الخسارة: %d
 RACE STATISTICS,إحصائيات السباق
+HAIRPINS,منعطفات حادة
+MOVING GATES,حواجز متحركة
+BLAST ZONES,مناطق الانفجار
+ICE SECTORS,مقاطع جليدية
+FINAL CHAOS,الفوضى الأخيرة
+DODGE THE TIRES,تفاد الإطارات
+WATCH THE SLIDERS,راقب الحواجز
+AVOID RED CIRCLES,تجنب الدوائر الحمراء
+LOW GRIP AND BRAKING,تماسك وكبح أضعف
+ALL SYSTEMS LIVE,جميع المخاطر نشطة
+BLAST HIT,إصابة بانفجار
+GAME OVER,انتهت اللعبة

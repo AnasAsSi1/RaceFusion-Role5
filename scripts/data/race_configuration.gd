@@ -18,7 +18,7 @@ const LIMITS := [0, 180, 300, 600]
 
 static func supported(track: Dictionary, mode: String, context: String) -> bool:
 	if context == MULTIPLAYER:
-		return not track.is_empty() and track.id != TRACKS.CHAOS.id and mode == "circuit"
+		return not track.is_empty() and mode == "circuit"
 
 	return mode in track.get("modes", [])
 
@@ -44,6 +44,11 @@ static func build(track_id: String, mode_id: String, laps: int, limit: int, cont
 		"max_players": LOBBY.MAX_PLAYERS if online else 1
 	}
 
+	if online and track_id == TRACKS.CHAOS.id:
+		var level := DIFFICULTY.by_id("extreme")
+		settings.difficulty_id = level.id
+		settings.laps = level.laps
+		settings.time_limit_seconds = level.seconds
 	settings.valid = is_valid(settings, context)
 	return settings
 
@@ -69,13 +74,18 @@ static func is_valid(settings: Dictionary, context: String) -> bool:
 	var mode: String = str(settings.get("mode_id", ""))
 
 	if online:
-		if track.is_empty() or track.id == TRACKS.CHAOS.id:
+		if not supported(track, mode, context):
 			return false
+		if track.id == TRACKS.CHAOS.id:
+			var extreme := DIFFICULTY.by_id("extreme")
+			return (settings.get("difficulty_id") == extreme.id
+				and settings.get("laps") == extreme.laps
+				and settings.get("time_limit_seconds") == extreme.seconds)
 
 		var expected_laps: int = 1 if settings.track_id == "neon_district" else 3
 
 		return (
-			mode == "circuit"
+			not settings.has("difficulty_id")
 			and settings.get("laps") == expected_laps
 			and settings.has("time_limit_seconds")
 			and settings.time_limit_seconds == null

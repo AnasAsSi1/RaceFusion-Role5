@@ -5,7 +5,7 @@ const VIOLET := Color("#bb62ff")
 const RED := Color("#ff284e")
 const FONT := preload("res://assets/fonts/Orbitron-Bold.ttf")
 @export var track_id := "neon_chaos"
-@export_range(64, 86) var half_width := 78:
+@export_range(64, 86) var half_width := 67:
 	set(value):
 		half_width = value
 		if is_node_ready():
@@ -19,7 +19,14 @@ func _ready() -> void:
 	_rebuild()
 
 func setup(_settings: Dictionary, _route: RefCounted) -> void:
+	for device in $Obstacles.get_children() + $Surfaces.get_children():
+		device.configure(curve)
 	track = preload("res://scripts/data/track_catalog.gd").CHAOS
+
+# Pinch both changes of direction beside the central island.
+func width_at(p: Vector2) -> float:
+	var pinch := 1.0 - smoothstep(0,100,absf(absf(p.x - 960) - 120))
+	return half_width - 11 * pinch * (1.0 - smoothstep(0,100,absf(p.y - 465)))
 
 func _rebuild() -> void:
 	rails.clear()
@@ -32,7 +39,7 @@ func _rebuild() -> void:
 		var edge := PackedVector2Array()
 		for i in count:
 			var frame := curve.sample_baked_with_rotation(length * i / count)
-			edge.append(frame.origin + frame.y * half_width * float(side))
+			edge.append(frame.origin + frame.y * width_at(frame.origin) * float(side))
 		edge.append(edge[0])
 		rails.append(edge)
 		for i in count:
@@ -44,7 +51,7 @@ func _rebuild() -> void:
 	for gate in $Gates.get_children():
 		var frame := curve.sample_baked_with_rotation(length * gate.get_index() / 4.0)
 		gate.transform = frame
-		gate.get_node("Crossing").shape.size = Vector2(8, half_width * 2)
+		gate.get_node("Crossing").shape.size = Vector2(8, width_at(frame.origin) * 2)
 	queue_redraw()
 
 func _draw() -> void:
@@ -76,7 +83,7 @@ func _draw() -> void:
 		draw_set_transform(frame.origin, frame.get_rotation())
 		draw_line(Vector2(-8, 0), Vector2(8, 0), Color("#9981bc88"), 2)
 		for side in [-1, 1]:
-			var y: float = side * (half_width - 8)
+			var y: float = side * (width_at(frame.origin) - 8)
 			draw_line(Vector2(-10, y), Vector2(10, y), Color("#ffe8ff") if d % 72 else (RED if side < 0 else VIOLET), 5)
 		if d % 216 == 0:
 			draw_polyline(PackedVector2Array([Vector2(-8,-12), Vector2(4,0), Vector2(-8,12)]), Color("#d2bbff99"), 3)
@@ -86,5 +93,48 @@ func _draw() -> void:
 		for j in 2:
 			draw_rect(Rect2(j * 10 - 10, (i - 8) * half_width / 8.0, 10, half_width / 8.0), Color.WHITE if (i+j)%2 else Color.BLACK)
 	draw_set_transform(Vector2.ZERO)
-	draw_string(FONT, Vector2(760, 598), "NEON", HORIZONTAL_ALIGNMENT_CENTER, 400, 38, VIOLET)
-	draw_string(FONT, Vector2(760, 646), "CHAOS", HORIZONTAL_ALIGNMENT_CENTER, 400, 46, RED)
+	draw_circle(Vector2(960,350),77,Color("#251038"))
+	for i in 12:
+		draw_set_transform(Vector2(960,350),i*PI/6)
+		draw_polyline(PackedVector2Array([Vector2(-8,-68),Vector2(0,-60),Vector2(-8,-52)]),RED,4,true)
+	draw_set_transform(Vector2.ZERO)
+	for r in [47,76]:
+		draw_arc(Vector2(960,350),r,0,TAU,64,VIOLET,2,true)
+	draw_string(FONT,Vector2(900,360),"04",HORIZONTAL_ALIGNMENT_CENTER,120,32,RED)
+	draw_string(FONT,Vector2(760,682),"NEON CHAOS",HORIZONTAL_ALIGNMENT_CENTER,400,31,VIOLET)
+
+var stage := 0
+var stage_start := 0.0
+const HEADLINES := ["HAIRPINS", "MOVING GATES", "BLAST ZONES", "ICE SECTORS", "FINAL CHAOS"]
+const DETAILS := ["DODGE THE TIRES", "WATCH THE SLIDERS", "AVOID RED CIRCLES", "LOW GRIP AND BRAKING", "ALL SYSTEMS LIVE"]
+
+func advance(lap: int, seconds: float, hud: CanvasLayer) -> void:
+	if stage != lap:
+		stage = lap
+		stage_start = seconds
+		hud.notify(HEADLINES[lap-1], DETAILS[lap-1])
+	for device in $Obstacles.get_children() + $Surfaces.get_children():
+		device.update_stage(stage, seconds - stage_start)
+
+func grip(point: Vector2) -> float:
+	for ice in $Surfaces.get_children():
+		if ice.contains(point):
+			return 0.52 if stage == 5 else 0.68
+	return 1.0
+
+func blasted(point: Vector2) -> bool:
+	for zone in $Obstacles.get_children():
+		if zone.contains(point):
+			return true
+	return false
+
+func passing_lane(distance: float) -> float:
+	for device in $Obstacles.get_children():
+		if device.state == device.State.OFF:
+			continue
+		if device.kind == device.Kind.PULSE and device.state not in [device.State.WARNING, device.State.ACTIVE]:
+			continue
+		var ahead: float = device.offset - distance
+		if ahead >= -55 and ahead < 146:
+			return -device.side * (32.0 if device.kind == device.Kind.PULSE else 26.0)
+	return 0.0

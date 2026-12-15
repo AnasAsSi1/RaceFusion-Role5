@@ -163,6 +163,7 @@ func _present_leaderboard() -> void:
 
 func _headline(won: bool, has_winner: bool) -> String:
 	match result.get("status", "incomplete"):
+		"blast_hit": return "GAME OVER"
 		"time_expired": return "TIME EXPIRED"
 		"disconnected": return "OPPONENT DISCONNECTED"
 		"host_disconnected": return "HOST DISCONNECTED"

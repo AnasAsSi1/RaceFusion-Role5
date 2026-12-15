@@ -50,7 +50,12 @@ Enable local lobby simulation from the project directory. Use the full path to t
 godot --path . -- --developer-mode
 ~~~
 
-Choose **Multiplayer → Create Room → Dev Mode · Simulation → Simulate Join → Ready Up → Remote Ready → Start Race**. Join with `NEON01` for the guest demo or `FULL02` for room-full feedback.
+1. Choose **Multiplayer → Create Room**. Click **DEV MODE · SIMULATION** at the bottom of the lobby, then **Simulate Join**.
+2. Choose **Configure Race → Neon Chaos** (fourth card). Check **Level 04 / Extreme**, five laps and 55 seconds, then **Confirm Settings**.
+3. Click **Ready Up** and **Remote Ready**. The host can now click **Start Race**. Changing the track resets both Ready states.
+4. At **GO**, drive with the arrows and use **Space** for nitro. The simulated rival also advances the shared hazard stages. The race keeps running while the multiplayer menu is open.
+
+Stage 7 runs both cars in one local process. The second racer is computer-controlled. Room codes and rematches use the existing mock services. Cross-device joining and network synchronization are unavailable. Normal launches hide the simulation bar. Use `NEON01` for the guest demo or `FULL02` for room-full feedback.
 
 Open a [TileSet demo scene](scenes/demos) and press **F6**, or open the [Asset Workbench](scenes/demos/asset_workbench.tscn) to inspect terrain and custom data. See the [beginner guide](docs/GETTING_STARTED.md) for more ways to test the project.
 
@@ -97,7 +102,7 @@ Two driver cards show loadouts and readiness. Host and guest permissions determi
 
 ### 5. Race Configuration
 
-Compare three track themes and configure the available Circuit, Sprint or Time Trial settings.
+The lobby host chooses one of four fixed circuits. Neon Chaos uses the same authored route, obstacles and Extreme rules as Single Player.
 
 <details>
 <summary>View screenshot</summary>
@@ -172,12 +177,18 @@ Ask about cars, tracks or race modes using suggested or typed questions. The loc
 
 **Anas Assi — Advanced Level Design & Development**
 
-Level 4, **Neon Chaos**, is a purple and red circuit with ten physical barriers, a central chicane and a computer opponent. Win by finishing five valid laps first within 55 seconds. The track preview, minimap, checkpoint placement and collision boundaries use the same editable curve.
+Level 4, **Neon Chaos**, is a purple and red circuit with a mandatory roundabout, linked hairpins, narrow chicanes and a computer opponent. Win by finishing five valid laps first within 55 seconds. The track preview, minimap, checkpoint placement and collision boundaries use the same editable curve.
 
 1. Open this Role 5 checkout's `project.godot` in Godot 4.7.2. Wait for asset imports and press **F5**.
 2. Choose **Start Racing → Level 04 / Extreme → Start Race**. Wait for **GO**.
-3. Use **↑** to accelerate, **← / →** to steer and **↓** to brake or reverse. Hold **Space** while accelerating for nitro. Follow the arrows to the left from the grid.
+3. Follow the arrows left from the grid. Hold **↑** to accelerate and add **← / →** to steer or **Space** for nitro. Hold **↓** to brake through a stop and reverse. Steer with **↓ + ← / →** to back away from a wall or tire. Release **↓** to coast and press **↑** to drive forward again.
 4. Press **Esc** to pause. Use **Restart Race** for a fresh countdown or **Leave Race** to return to selection. After the race, choose **Race Again** or **Change Difficulty** to inspect your records.
+
+The leader sets the stage for both cars. Four tire barriers are always solid. Three cyan sliders join on lap 2 and three timed blast circles arm on lap 3. Leave a flashing circle before its countdown expires. Two striped ice patches reduce steering and braking on lap 4. Final Chaos increases slider speed, blast duration and ice effects on lap 5.
+
+The **Stage 6** steering fix keeps the car moving forward during short turns at speed. Down takes priority over throttle and nitro, and a blocked car clears stored speed so it can reverse promptly. Follow the roundabout through Checkpoint 2 on every lap. Cutting across the island or crossing gates backward earns no lap.
+
+**Stage 7 verification · 461/461 checks passed** in Godot 4.7.2. The 384 existing checks passed again, alongside 46 new multiplayer checks and 31 original lobby checks. Each vehicle passed 51 race checks, 63 control checks and 14 reverse checks. Solo five-lap wins took 47.05 s (Phantom RX), 47.80 s (Vortex GT) and 48.50 s (Inferno RS). The simulated lobby rival completed five laps in 50.15 s against a stationary host.
 
 See the [Role 5 final report](docs/ROLE_5_FINAL_REPORT.md) for architecture, demonstration and repeatable tests, and the [requirements checklist](docs/ROLE_5_REQUIREMENTS_CHECKLIST.md) for evidence.
 

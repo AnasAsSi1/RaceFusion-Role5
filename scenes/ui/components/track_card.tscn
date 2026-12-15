@@ -39,13 +39,13 @@ color = Color(0.031373, 0.047059, 0.090196, 0.909804)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 15.0
-offset_top = 6.0
-offset_right = -120.0
-offset_bottom = 43.0
+offset_left = 9.0
+offset_top = 5.0
+offset_right = -90.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 16
 vertical_alignment = 1
 
 [node name="Difficulty" type="Label" parent="Caption"]
@@ -53,13 +53,15 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -119.0
-offset_top = 11.0
-offset_right = -15.0
+offset_left = -89.0
+offset_top = 5.0
+offset_right = -9.0
+offset_bottom = 48.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("bold")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Border" type="Panel" parent="."]
 layout_mode = 1

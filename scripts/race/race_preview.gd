@@ -122,6 +122,14 @@ func _ready() -> void:
 		_apply_demo_model(car, racer.vehicle_id)
 		car.setup(racer, local)
 		if local and track.id == "neon_chaos":
+			car.neon_chaos_controls = true
+			car.MAX_SPEED = 510 + (car.MAX_SPEED - 350) * 0.6
+			car.NITRO_MAX_SPEED *= 1.26
+			car.ACCELERATION *= 2.1
+			car.NITRO_ACCELERATION *= 1.6
+			# Keep the extra steering needed at race speed below a quarter turn
+			# for a 0.3 s key press, preserving each vehicle's handling difference.
+			car.TURN_SPEED += 1.5
 			provider.state.max_speed = car.NITRO_MAX_SPEED
 		_resize_race_car(car)
 		sprites[racer.id] = car
@@ -150,31 +158,32 @@ func _ready() -> void:
 
 # Keep the physics body unscaled; resize its visual children and collision geometry.
 func _resize_race_car(car: Node2D) -> void:
+	var factor := 0.57 if world.track_id == "neon_chaos" else 0.8
 	car.scale = Vector2.ONE
 	for child in car.get_children():
 		if child is CollisionShape2D:
 			var collider := child as CollisionShape2D
-			collider.position *= 0.8
+			collider.position *= factor
 			if collider.shape != null:
 				collider.shape = collider.shape.duplicate() as Shape2D
 				if collider.shape is RectangleShape2D:
-					(collider.shape as RectangleShape2D).size *= 0.8
+					(collider.shape as RectangleShape2D).size *= factor
 				elif collider.shape is CapsuleShape2D:
 					var capsule := collider.shape as CapsuleShape2D
-					capsule.radius *= 0.8
-					capsule.height *= 0.8
+					capsule.radius *= factor
+					capsule.height *= factor
 				elif collider.shape is CircleShape2D:
-					(collider.shape as CircleShape2D).radius *= 0.8
+					(collider.shape as CircleShape2D).radius *= factor
 		elif child is CollisionPolygon2D:
 			var polygon := child as CollisionPolygon2D
 			var points := polygon.polygon
 			for i in range(points.size()):
-				points[i] *= 0.8
+				points[i] *= factor
 			polygon.polygon = points
-			polygon.position *= 0.8
+			polygon.position *= factor
 		elif child is Node2D:
-			child.scale *= 0.8
-			child.position *= 0.8
+			child.scale *= factor
+			child.position *= factor
 
 
 func _show_editor_difficulty() -> void:
@@ -225,6 +234,24 @@ func _process(delta: float) -> void:
 	provider.advance(delta)
 
 	if provider.state.status == MODEL.Status.RUNNING:
+		if world.track_id == "neon_chaos" and not race_ended:
+			# Lobby opponents have generated IDs. Both cars share one stage clock.
+			var leader := provider.state.lap
+			for laps in completed_laps.values():
+				leader = maxi(leader, int(laps) + 1)
+			world.advance(mini(5,leader), provider.state.elapsed, hud)
+			for id in sprites:
+				var driver = sprites[id]
+				driver.road_grip = world.grip(driver.position)
+				if driver.visible and world.blasted(driver.position):
+					if id == provider.state.local_id:
+						race_ended = true
+						provider.finish("blast_hit")
+						return
+					driver.set_meta("eliminated", true)
+					driver.hide()
+					driver.collision_layer = 0
+					driver.collision_mask = 0
 		_update_real_position()
 
 
@@ -237,7 +264,7 @@ func _present_frame(state: MODEL) -> void:
 	for id in sprites:
 		var car: CharacterBody2D = sprites[id]
 
-		car.visible = state.map_positions.has(id)
+		car.visible = state.map_positions.has(id) and not car.has_meta("eliminated")
 		car.boost = state.nitro_active and id == state.local_id
 
 		if not car.visible:
@@ -294,6 +321,10 @@ func _present_frame(state: MODEL) -> void:
 					# Accelerate off the grid alongside the player.
 					ai_speed *= minf(1.0, state.elapsed / 2.0)
 				var distance: float = car.get_meta("ai_distance", 0.0)
+				if world.track_id == "neon_chaos":
+					var exit := curve.sample_baked_with_rotation(fposmod(distance + 65,track_length))
+					var bend := absf(exit.x.angle_to(curve.sample_baked_with_rotation(distance).x))
+					ai_speed *= (1.13 - minf(0.19, bend * 0.24)) * lerpf(0.85,1,car.road_grip)
 				var step: float = ai_speed * get_process_delta_time()
 
 				if is_hard:
@@ -338,12 +369,17 @@ func _move_computer(car: CharacterBody2D, curve: Curve2D, distance: float, signe
 	var preferred: float = lane if remaining > 0.0 else -19.0
 	if provider.fixed_ai_seconds > 0 and remaining <= 0.0:
 		preferred = -19.0 if provider.state.elapsed < 1.8 else -6.0
+	if world.track_id == "neon_chaos" and provider.state.elapsed > 0.95:
+		preferred = world.passing_lane(distance)
+		var rival: Vector2 = sprites[provider.state.local_id].position - base.origin
+		if is_zero_approx(preferred) and rival.dot(base.x) > 0 and rival.dot(base.x) < 138 and rival.length() < 145:
+			preferred = -32.0 if rival.dot(base.y) > 0 else 32.0
 	var candidates: Array[float] = [preferred, current_lane, 0.0, 19.0, -19.0, 35.0, -35.0, 45.0, -45.0]
 
 	# Test candidate forward motions before committing to a lane.
 	if recovery <= 0.0:
 		for candidate in candidates:
-			var next_lane: float = move_toward(current_lane, candidate, step_size * 0.85)
+			var next_lane: float = move_toward(current_lane, candidate, step_size * 0.85 * car.road_grip)
 			var target: Vector2 = guide.origin + guide.y * next_lane
 			var motion: Vector2 = target - car.position
 			if motion.length() > step_size * 2.5 + 2.0:
@@ -616,6 +652,10 @@ func _update_real_position() -> void:
 	for id in sprites:
 		var car: Node2D = sprites[id]
 
+		if car.has_meta("eliminated"):
+			provider.state.map_positions.erase(id)
+			race_progress[id] = -1.0
+			continue
 		if not car.visible:
 			continue
 
