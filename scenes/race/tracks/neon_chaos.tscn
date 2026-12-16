@@ -66,7 +66,7 @@ kind = 0
 phase = 1.13
 
 [node name="Tire3" parent="Obstacles" instance=ExtResource("barrier")]
-position = Vector2(1099, 475)
+position = Vector2(1145, 475)
 kind = 0
 phase = 2.26
 

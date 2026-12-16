@@ -23,11 +23,6 @@ func setup(_settings: Dictionary, _route: RefCounted) -> void:
 		device.configure(curve)
 	track = preload("res://scripts/data/track_catalog.gd").CHAOS
 
-# Pinch both changes of direction beside the central island.
-func width_at(p: Vector2) -> float:
-	var pinch := 1.0 - smoothstep(0,100,absf(absf(p.x - 960) - 120))
-	return half_width - 11 * pinch * (1.0 - smoothstep(0,100,absf(p.y - 465)))
-
 func _rebuild() -> void:
 	rails.clear()
 	if curve.point_count < 2:
@@ -39,7 +34,7 @@ func _rebuild() -> void:
 		var edge := PackedVector2Array()
 		for i in count:
 			var frame := curve.sample_baked_with_rotation(length * i / count)
-			edge.append(frame.origin + frame.y * width_at(frame.origin) * float(side))
+			edge.append(frame.origin + frame.y * half_width * float(side))
 		edge.append(edge[0])
 		rails.append(edge)
 		for i in count:
@@ -51,7 +46,7 @@ func _rebuild() -> void:
 	for gate in $Gates.get_children():
 		var frame := curve.sample_baked_with_rotation(length * gate.get_index() / 4.0)
 		gate.transform = frame
-		gate.get_node("Crossing").shape.size = Vector2(8, width_at(frame.origin) * 2)
+		gate.get_node("Crossing").shape.size = Vector2(8, half_width * 2)
 	queue_redraw()
 
 func _draw() -> void:
@@ -83,7 +78,7 @@ func _draw() -> void:
 		draw_set_transform(frame.origin, frame.get_rotation())
 		draw_line(Vector2(-8, 0), Vector2(8, 0), Color("#9981bc88"), 2)
 		for side in [-1, 1]:
-			var y: float = side * (width_at(frame.origin) - 8)
+			var y: float = side * (half_width - 8)
 			draw_line(Vector2(-10, y), Vector2(10, y), Color("#ffe8ff") if d % 72 else (RED if side < 0 else VIOLET), 5)
 		if d % 216 == 0:
 			draw_polyline(PackedVector2Array([Vector2(-8,-12), Vector2(4,0), Vector2(-8,12)]), Color("#d2bbff99"), 3)
